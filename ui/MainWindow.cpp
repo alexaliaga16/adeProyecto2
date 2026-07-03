@@ -91,6 +91,14 @@ void MainWindow::setupUI() {
         db.deleteRecord(id);
         treeWidget->setTree(db.getIndex());
         lblStatus->setText(QString("Registro %1 eliminado").arg(id));
+
+        for (int row = 0; row < table->rowCount(); row++) {
+            QTableWidgetItem* item = table->item(row, 0);
+            if (item && item->text().toInt() == id) {
+                table->removeRow(row);
+                break;
+            }
+        }
     });
 
     // ── TAB 2: CONSULTAS ────────────────────────────────
@@ -368,3 +376,4 @@ QString MainWindow::recordToString(const Record& r) {
         .arg(r.avgRating, 0, 'f', 3)
         .arg(r.ratingCount);
 }
+
